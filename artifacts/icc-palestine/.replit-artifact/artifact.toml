@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "ICC Palestine"
+description = "A modern bilingual Arabic and English website for ICC Palestine, using the supplied ICC logos and blue identity, with future board of directors content."
+version = "1.0.0"
+id = "artifacts/icc-palestine"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23119
+
+[services.development]
+run = "pnpm --filter @workspace/icc-palestine run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/icc-palestine", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/icc-palestine/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23119"
+BASE_PATH = "/"

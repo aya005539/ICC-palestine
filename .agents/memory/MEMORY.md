@@ -1,0 +1,1 @@
+- [ICC Palestine direction](icc-palestine.md) — User wants a creative modern bilingual ICC-branded website; board details will come later.

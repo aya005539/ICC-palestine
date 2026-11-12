@@ -64,7 +64,7 @@ export default function ProgressPanel() {
                     </a>
                   )}
                   <p className="mt-2 text-muted-foreground">{w.sum}</p>
-                  <p className="mt-4 border-s-4 border-primary bg-accent/60 px-4 py-3 text-sm font-medium">{w.hi}</p>
+                  {w.hi && <p className="mt-4 border-s-4 border-primary bg-accent/60 px-4 py-3 text-sm font-medium">{w.hi}</p>}
                   <button onClick={() => setOpen(on ? null : i)} aria-expanded={on} data-testid={`button-stream-${i}`}
                     className="mt-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-primary hover:text-foreground transition-colors">
                     {on ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}{on ? p.less : p.more}

@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { ArrowUpRight, ArrowDown, Menu, X, Languages, Ship, Scale, Landmark, GraduationCap } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, Menu, X, Languages, Ship, Scale, Landmark, GraduationCap, Facebook, Instagram } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { useLang } from '@/lib/i18n';
 import BoardSection from '@/components/board-section';
@@ -268,6 +268,21 @@ export default function Home() {
       <footer className="bg-[#0b0e14] text-[#f6f4ef]">
         <div className="mx-auto max-w-7xl px-5 md:px-8 py-20">
           <p className="font-display text-4xl md:text-7xl font-extrabold leading-[1] max-w-4xl">{t.footer.line}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <span className="text-sm text-white/60">{lang === 'ar' ? 'تابعونا' : 'Follow us'}</span>
+            {[
+              { name: lang === 'ar' ? 'فيسبوك' : 'Facebook', url: 'https://www.facebook.com/ICCPalestine', Icon: Facebook, id: 'facebook' },
+              { name: lang === 'ar' ? 'إنستغرام' : 'Instagram', url: 'https://www.instagram.com/iccpalestine/', Icon: Instagram, id: 'instagram' },
+            ].map(({ name, url, Icon, id }) => (
+              <a key={id} href={url} target="_blank" rel="noopener noreferrer" data-testid={`link-social-${id}`}
+                className="inline-flex items-center gap-2 border border-white/25 px-4 py-3 text-sm transition-colors hover:border-primary hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+                {name}
+                <span className="sr-only">{lang === 'ar' ? ' — يفتح في نافذة جديدة' : ' — opens in a new tab'}</span>
+                <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
           <div className="mt-16 flex flex-col md:flex-row md:items-end justify-between gap-8 border-t border-white/10 pt-10">
             <img src={`${base}logo-dark.jpg`} alt="ICC Palestine" className="h-20 w-auto self-start" />
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/60">

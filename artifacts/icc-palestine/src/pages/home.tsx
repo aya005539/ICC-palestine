@@ -54,7 +54,7 @@ export default function Home() {
   }, []);
 
   const nav = [
-    ['about', t.nav.about], ['work', t.nav.work], ['membership', t.nav.membership], ['resources', t.nav.resources], ['news', t.nav.news], ['board', t.nav.board],
+    ['about', t.nav.about], ['work', t.nav.work], ['membership', t.nav.membership], ['news', t.nav.news], ['board', t.nav.board], ['resources', t.nav.resources],
   ] as const;
   const active = theme !== null ? t.work.items[theme] : null;
   const ActiveIcon = active ? icons[active.k as keyof typeof icons] : null;

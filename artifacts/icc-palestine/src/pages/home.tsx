@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { ArrowUpRight, ArrowDown, Menu, X, Languages, Ship, Scale, Landmark, GraduationCap, Facebook, Instagram } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, Menu, X, Languages, Ship, Scale, Landmark, GraduationCap, Facebook, Instagram, Linkedin } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { useLang } from '@/lib/i18n';
 import BoardSection from '@/components/board-section';
@@ -87,6 +87,11 @@ export default function Home() {
               className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white hover:bg-white hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
               <Instagram className="h-5 w-5" aria-hidden />
             </a>
+            <a href="https://www.linkedin.com/company/iccpalestine" target="_blank" rel="noopener noreferrer"
+              aria-label={lang === 'ar' ? 'تابعونا على لينكدإن — نافذة جديدة' : 'Follow us on LinkedIn — opens in a new tab'}
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white hover:bg-white hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              <Linkedin className="h-5 w-5" aria-hidden />
+            </a>
             <button onClick={toggle} data-testid="button-lang" lang={lang === 'en' ? 'ar' : 'en'}
               className="flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm text-white hover:bg-white hover:text-[#0b0e14] transition-colors">
               <Languages className="h-4 w-4" />{t.nav.toggle}
@@ -117,6 +122,7 @@ export default function Home() {
             <div className="mt-4 flex flex-wrap gap-3">
               <a href="https://www.facebook.com/ICCPalestine" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-primary px-5 py-3"><Facebook className="h-5 w-5" />{lang === 'ar' ? 'فيسبوك' : 'Facebook'}</a>
               <a href="https://www.instagram.com/iccpalestine/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-primary px-5 py-3"><Instagram className="h-5 w-5" />{lang === 'ar' ? 'إنستغرام' : 'Instagram'}</a>
+              <a href="https://www.linkedin.com/company/iccpalestine" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-primary px-5 py-3"><Linkedin className="h-5 w-5" />{lang === 'ar' ? 'لينكدإن' : 'LinkedIn'}</a>
             </div>
           </div>
         </div>
@@ -292,6 +298,7 @@ export default function Home() {
             {[
               { name: lang === 'ar' ? 'فيسبوك' : 'Facebook', url: 'https://www.facebook.com/ICCPalestine', Icon: Facebook, id: 'facebook' },
               { name: lang === 'ar' ? 'إنستغرام' : 'Instagram', url: 'https://www.instagram.com/iccpalestine/', Icon: Instagram, id: 'instagram' },
+              { name: lang === 'ar' ? 'لينكدإن' : 'LinkedIn', url: 'https://www.linkedin.com/company/iccpalestine', Icon: Linkedin, id: 'linkedin' },
             ].map(({ name, url, Icon, id }) => (
               <a key={id} href={url} target="_blank" rel="noopener noreferrer" data-testid={`link-social-${id}`}
                 className="inline-flex w-full sm:w-auto items-center gap-3 bg-primary px-6 py-4 text-lg font-semibold transition-colors hover:bg-white hover:text-[#0b0e14] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">

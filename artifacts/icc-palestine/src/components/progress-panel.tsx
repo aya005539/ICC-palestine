@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, Minus } from 'lucide-react';
+import { Plus, Minus, ArrowUpRight } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
 
 type S = 'done' | 'active' | 'scheduled';
@@ -19,7 +19,7 @@ function Status({ s, label }: { s: S; label: string }) {
 }
 
 export default function ProgressPanel() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const p = t.progress;
   const [open, setOpen] = useState<number | null>(null);
   return (
@@ -51,6 +51,18 @@ export default function ProgressPanel() {
                     <Status s={w.s as S} label={p.status[w.s as S]} />
                   </div>
                   <h4 className="font-display mt-3 text-2xl md:text-3xl font-bold leading-tight">{w.n}</h4>
+                  {i === 1 && (
+                    <a href="https://palconnect.org/" target="_blank" rel="noopener noreferrer"
+                      data-testid="link-palconnect" className="mt-5 block max-w-md overflow-hidden rounded-sm bg-black text-white transition-shadow hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                      <img src={`${import.meta.env.BASE_URL}palconnect-logo.webp`} alt="PalConnect — Connecting Palestinians, Building Partnerships"
+                        width={1024} height={390} loading="lazy" className="h-auto w-full" />
+                      <span className="flex items-center justify-between gap-3 border-t border-white/20 px-5 py-3 text-sm text-[#d1ad67]">
+                        {lang === 'ar' ? 'زيارة منصة PalConnect' : 'Visit PalConnect'}
+                        <span className="sr-only">{lang === 'ar' ? ' — يفتح في نافذة جديدة' : ' — opens in a new tab'}</span>
+                        <ArrowUpRight aria-hidden className="h-4 w-4 rtl:-scale-x-100" />
+                      </span>
+                    </a>
+                  )}
                   <p className="mt-2 text-muted-foreground">{w.sum}</p>
                   <p className="mt-4 border-s-4 border-primary bg-accent/60 px-4 py-3 text-sm font-medium">{w.hi}</p>
                   <button onClick={() => setOpen(on ? null : i)} aria-expanded={on} data-testid={`button-stream-${i}`}

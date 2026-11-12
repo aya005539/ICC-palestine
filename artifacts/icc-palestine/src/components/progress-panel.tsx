@@ -53,10 +53,10 @@ export default function ProgressPanel() {
                   <h4 className="font-display mt-3 text-2xl md:text-3xl font-bold leading-tight">{w.n}</h4>
                   {i === 1 && (
                     <a href="https://palconnect.org/" target="_blank" rel="noopener noreferrer"
-                      data-testid="link-palconnect" className="mt-5 block max-w-md overflow-hidden rounded-sm bg-black text-white transition-shadow hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-                      <img src={`${import.meta.env.BASE_URL}palconnect-logo.webp`} alt="PalConnect — Connecting Palestinians, Building Partnerships"
+                      data-testid="link-palconnect" className="mt-5 block max-w-md overflow-hidden rounded-sm bg-[#0b0e14] text-white transition-shadow hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                      <img src={`${import.meta.env.BASE_URL}palconnect-logo-icc.webp`} alt="PalConnect — Connecting Palestinians, Building Partnerships"
                         width={1024} height={390} loading="lazy" className="h-auto w-full" />
-                      <span className="flex items-center justify-between gap-3 border-t border-white/20 px-5 py-3 text-sm text-[#d1ad67]">
+                      <span className="flex items-center justify-between gap-3 bg-primary px-5 py-3 text-sm font-semibold text-white">
                         {lang === 'ar' ? 'زيارة منصة PalConnect' : 'Visit PalConnect'}
                         <span className="sr-only">{lang === 'ar' ? ' — يفتح في نافذة جديدة' : ' — opens in a new tab'}</span>
                         <ArrowUpRight aria-hidden className="h-4 w-4 rtl:-scale-x-100" />

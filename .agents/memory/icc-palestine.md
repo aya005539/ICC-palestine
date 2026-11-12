@@ -23,3 +23,9 @@ The August 2026 launch articles supplied by the user are third-party media cover
 **Why:** The user explicitly distinguished them from ICC announcements.
 
 **How to apply:** Attribute news coverage to its publisher and group multiple reports about the same event rather than counting them as separate events.
+
+Global ICC resource cards should be accessed under Global ICC, not displayed on the homepage.
+
+**Why:** The user requested removing this block from the main page.
+
+**How to apply:** Keep the global resource collection separate from homepage content.

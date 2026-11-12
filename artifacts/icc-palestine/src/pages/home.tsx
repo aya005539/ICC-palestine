@@ -8,6 +8,7 @@ import NewsSection from '@/components/news-section';
 import LaunchGallery from '@/components/launch-gallery';
 
 const base = import.meta.env.BASE_URL;
+const navHref = (id: string) => id === 'resources' ? `${base}global-icc` : `#${id}`;
 const icons = { trade: Ship, disputes: Scale, policy: Landmark, learning: GraduationCap } as const;
 
 function useReveal() {
@@ -68,7 +69,7 @@ export default function Home() {
           </a>
           <nav className="hidden lg:flex items-center gap-8">
             {nav.map(([id, label]) => (
-              <a key={id} href={`#${id}`} data-testid={`link-nav-${id}`} className="group relative text-sm text-white/75 hover:text-white transition-colors">
+              <a key={id} href={navHref(id)} data-testid={`link-nav-${id}`} className="group relative text-sm text-white/75 hover:text-white transition-colors">
                 {label}
                 <span className="absolute -bottom-1 start-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform group-hover:scale-x-100" />
               </a>
@@ -94,7 +95,7 @@ export default function Home() {
           </div>
           <nav className="mt-14 flex flex-col gap-2">
             {nav.map(([id, label], i) => (
-              <a key={id} href={`#${id}`} onClick={() => setOpen(false)} data-testid={`link-mobile-${id}`}
+              <a key={id} href={navHref(id)} onClick={() => setOpen(false)} data-testid={`link-mobile-${id}`}
                 className="font-display text-4xl py-3 border-b border-white/10 flex justify-between items-baseline hover:text-primary transition-colors">
                 {label}<span className="font-mono text-xs text-white/40">0{i + 1}</span>
               </a>
@@ -253,28 +254,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* RESOURCES */}
-      <section id="resources" className="mx-auto max-w-7xl px-5 md:px-8 py-24 md:py-36">
-        <div className="reveal"><Tag>{t.resources.tag}</Tag>
-          <h2 className="font-display mt-5 text-4xl md:text-6xl font-extrabold">{t.resources.title}</h2></div>
-        <div className="mt-14 grid sm:grid-cols-2 gap-4">
-          {t.resources.items.map((r, i) => (
-            <Ext key={r.u} href={r.u} testid={`link-resource-${i}`}
-              className={`reveal group relative flex min-h-[220px] flex-col justify-between border border-foreground/15 p-8 transition-colors hover:bg-[#0b0e14] hover:text-[#f6f4ef] ${i === 0 ? 'sm:row-span-1' : ''}`}>
-              <div className="flex justify-between items-start">
-                <span className="font-mono text-xs text-primary">iccwbo.org</span>
-                <ArrowUpRight className="h-7 w-7 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary rtl:-scale-x-100" />
-              </div>
-              <div>
-                <h3 className="font-display text-3xl font-bold">{r.t}</h3>
-                <p className="mt-2 text-muted-foreground group-hover:text-white/70">{r.d}</p>
-                <p className="mt-4 font-mono text-[11px] uppercase tracking-widest opacity-50">{t.resources.ext}</p>
-              </div>
-            </Ext>
-          ))}
-        </div>
-      </section>
-
       {/* NEWS */}
       <NewsSection />
       <LaunchGallery />
@@ -290,7 +269,7 @@ export default function Home() {
           <div className="mt-16 flex flex-col md:flex-row md:items-end justify-between gap-8 border-t border-white/10 pt-10">
             <img src={`${base}logo-dark.jpg`} alt="ICC Palestine" className="h-20 w-auto self-start" />
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/60">
-              {nav.map(([id, label]) => <a key={id} href={`#${id}`} className="hover:text-primary" data-testid={`link-footer-${id}`}>{label}</a>)}
+              {nav.map(([id, label]) => <a key={id} href={navHref(id)} className="hover:text-primary" data-testid={`link-footer-${id}`}>{label}</a>)}
             </div>
             <div className="text-sm text-white/50 md:text-end">
               <p>{t.footer.note}</p>

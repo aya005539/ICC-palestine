@@ -5,6 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import Home from '@/pages/home';
+import GlobalICC from '@/pages/global-icc';
 import { LangProvider } from '@/lib/i18n';
 import {
   Route,
@@ -22,6 +23,7 @@ function Router() {
     <RoutedErrorBoundary>
       <Switch>
         <Route path="/" component={Home} />
+        <Route path="/global-icc" component={GlobalICC} />
         <Route component={NotFound} />
       </Switch>
     </RoutedErrorBoundary>

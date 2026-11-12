@@ -50,10 +50,13 @@ const en = {
   },
   progress: {
     tag: 'Progress · as of 12 November 2026',
-    title: 'From announcement to operations.',
+    title: 'From first agreement to operations.',
     body: 'Established under the leadership of FPCCIA, in partnership with ICC and with UNDP support. Three workstreams are now moving.',
     status: { done: 'Completed', active: 'Active', scheduled: 'Scheduled' },
     timeline: [
+      { d: '2024', t: 'Agreement signed with ICC to begin establishing ICC Palestine', s: 'done' },
+      { d: 'Jan 2025', t: 'Palestine–OIC Single Market Initiative agreement signed with ICC', s: 'done' },
+      { d: 'May 2025', t: 'WTO confirmation letter received regarding the initiative, following the Istanbul conference', s: 'done' },
       { d: 'Jul 2026', t: 'World Chambers Federation approval', s: 'done' },
       { d: 'Aug 2026', t: 'Public announcement of establishment', s: 'done' },
       { d: '27 Oct 2026', t: 'Formal ICC confirmation · operations officially start', s: 'done' },
@@ -160,10 +163,13 @@ const ar: typeof en = {
   },
   progress: {
     tag: 'التقدّم · حتى 12 تشرين الثاني 2026',
-    title: 'من الإعلان إلى بدء العمل.',
+    title: 'من الاتفاق الأول إلى بدء العمل.',
     body: 'تأسست الغرفة تحت مظلة وقيادة اتحاد الغرف التجارية الصناعية الزراعية الفلسطينية، بالشراكة مع غرفة التجارة الدولية وبدعم من برنامج الأمم المتحدة الإنمائي. ثلاثة مسارات قيد التنفيذ.',
     status: { done: 'مُنجز', active: 'نشط', scheduled: 'مُجدول' },
     timeline: [
+      { d: '2024', t: 'توقيع اتفاق مع غرفة التجارة الدولية لبدء تأسيس غرفة التجارة الدولية – فلسطين', s: 'done' },
+      { d: 'كانون الثاني 2025', t: 'توقيع اتفاق مبادرة السوق الموحدة لفلسطين ودول منظمة التعاون الإسلامي مع غرفة التجارة الدولية', s: 'done' },
+      { d: 'أيار 2025', t: 'استلام رسالة تأكيد من منظمة التجارة العالمية بشأن المبادرة، عقب مؤتمر إسطنبول', s: 'done' },
       { d: 'تموز 2026', t: 'موافقة الاتحاد العالمي للغرف', s: 'done' },
       { d: 'آب 2026', t: 'الإعلان العام عن التأسيس', s: 'done' },
       { d: '27 تشرين الأول 2026', t: 'التأكيد الرسمي من غرفة التجارة الدولية · البدء الرسمي للعمل', s: 'done' },

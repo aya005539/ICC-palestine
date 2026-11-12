@@ -6,6 +6,7 @@ import BoardSection from '@/components/board-section';
 import VideoSection from '@/components/video-section';
 import NewsSection from '@/components/news-section';
 import LaunchGallery from '@/components/launch-gallery';
+import ProgressPanel from '@/components/progress-panel';
 
 const base = import.meta.env.BASE_URL;
 const navHref = (id: string) => id === 'resources' ? `${base}global-icc` : `#${id}`;
@@ -197,6 +198,7 @@ export default function Home() {
             );
           })}
         </div>
+        <ProgressPanel />
       </section>
 
       <Dialog open={theme !== null} onOpenChange={(o) => !o && setTheme(null)}>

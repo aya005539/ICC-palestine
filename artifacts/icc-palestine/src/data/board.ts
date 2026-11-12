@@ -16,10 +16,10 @@ export type BoardMember = {
 };
 
 export const BOARD: BoardMember[] = [
-  { id: 'abdo-idrees', photo: null,
+  { id: 'abdo-idrees', photo: 'abdo-idrees.jpg',
     name: { en: 'Abdo Idrees', ar: 'عبده إدريس' }, initials: { en: 'AI', ar: 'ع إ' },
     roles: [{ role: { en: 'Chairman', ar: 'رئيس' }, org: { en: 'Federation of Palestinian Chambers of Commerce, Industry and Agriculture (FPCCIA)', ar: 'اتحاد الغرف التجارية الصناعية الزراعية الفلسطينية' } }] },
-  { id: 'shireen-shelleh', photo: 'shireen-shelleh.jpg',
+  { id: 'shireen-shelleh', photo: 'shireen-shelleh-upload.jpg',
     name: { en: 'Shireen Shelleh', ar: 'شيرين شلّة' }, initials: { en: 'SS', ar: 'ش ش' },
     roles: [{ role: { en: 'Partner and Managing Director', ar: 'شريكة ومديرة عامة' }, org: { en: 'Center for Engineering and Planning (CEP)', ar: 'مركز الهندسة والتخطيط' } }] },
   { id: 'haitham-kayali', photo: 'haitham-kayali.jpg',
@@ -39,7 +39,7 @@ export const BOARD: BoardMember[] = [
   { id: 'mona-demaidi', photo: 'mona-demaidi.jpg',
     name: { en: 'Mona Demaidi', ar: 'منى الدميدي' }, initials: { en: 'MD', ar: 'م د' },
     roles: [{ role: { en: 'Founder & CEO', ar: 'المؤسسة والرئيسة التنفيذية' }, org: { en: 'STEMpire (PALMEC International)', ar: 'ستيمباير (بالمك إنترناشونال)' } }] },
-  { id: 'bassem-khoury', photo: null,
+  { id: 'bassem-khoury', photo: 'bassem-khoury.jpg',
     name: { en: 'Bassem Khoury', ar: 'باسم خوري' }, initials: { en: 'BK', ar: 'ب خ' },
     roles: [
       { role: { en: 'Founder', ar: 'مؤسس' }, org: { en: 'Pharmacare Ltd.', ar: 'شركة فارماكير' } },
@@ -50,7 +50,7 @@ export const BOARD: BoardMember[] = [
       { role: { en: 'Chairman', ar: 'رئيس' }, org: { en: 'Ramallah and Al-Bireh Chamber of Commerce, Industry and Agriculture', ar: 'غرفة تجارة وصناعة وزراعة محافظة رام الله والبيرة' } },
       { role: { en: 'Chairman', ar: 'رئيس مجلس الإدارة' }, org: { en: 'Bayt Al-Maqdes Insurance', ar: 'شركة بيت المقدس للتأمين' } },
       { role: { en: 'Chief Executive Officer & Board Member', ar: 'الرئيس التنفيذي وعضو مجلس الإدارة' }, org: { en: 'Al-Atari & Olayan Fuel Company', ar: 'شركة العطاري وعليان للمحروقات' } }] },
-  { id: 'joseph-nsnas', photo: null,
+  { id: 'joseph-nsnas', photo: 'joseph-nsnas.jpg',
     name: { en: 'Joseph Nsnas', ar: 'جوزيف نسناس' }, initials: { en: 'JN', ar: 'ج ن' },
     roles: [{ role: { en: 'Representative', ar: 'ممثل' }, org: { en: 'Association of Banks', ar: 'جمعية البنوك' } }] },
   { id: 'khairi-al-masri', photo: null,
@@ -61,7 +61,7 @@ export const BOARD: BoardMember[] = [
     roles: [
       { role: { en: 'International Lawyer', ar: 'محامٍ دولي' } },
       { role: { en: 'Member, ICC International Court of Arbitration (2024–2027)', ar: 'عضو محكمة التحكيم الدولية لدى غرفة التجارة الدولية (2024–2027)' } }] },
-  { id: 'hussein-hijaz', photo: null,
+  { id: 'hussein-hijaz', photo: 'hussein-hijaz.jpg',
     name: { en: 'Hussein Hijaz', ar: 'حسين حجاز' }, initials: { en: 'HH', ar: 'ح ح' },
     roles: [{ role: { en: 'Chairman', ar: 'رئيس مجلس الإدارة' }, org: { en: 'PalTrade', ar: 'مركز التجارة الفلسطيني (بال تريد)' } }] },
   { id: 'sameh-al-masri', photo: 'sameh-al-masri.jpg',
@@ -70,7 +70,7 @@ export const BOARD: BoardMember[] = [
   { id: 'bassam-walwil', photo: 'bassam-walwil.jpg',
     name: { en: 'Bassam Walwil', ar: 'بسام ولويل' }, initials: { en: 'BW', ar: 'ب و' },
     roles: [{ role: { en: 'Chairman', ar: 'رئيس' }, org: { en: 'Palestinian Food Industries Union', ar: 'اتحاد الصناعات الغذائية الفلسطينية' } }] },
-  { id: 'saed-abu-al-ouf', photo: null,
+  { id: 'saed-abu-al-ouf', photo: 'saed-abu-al-ouf.png',
     name: { en: 'Saed Abu Al-Ouf', ar: 'سائد أبو العوف' }, initials: { en: 'SA', ar: 'س ع' },
     roles: [{ role: { en: 'Board Member', ar: 'عضو مجلس الإدارة' }, org: { en: 'Gaza Chamber of Commerce, Industry and Agriculture', ar: 'غرفة تجارة وصناعة وزراعة غزة' } }] },
   { id: 'hani-qurt', photo: null,

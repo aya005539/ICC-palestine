@@ -11,6 +11,24 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /media/icc-palestine.mp4:
+    get:
+      operationId: getIccFilm
+      summary: Public ICC Palestine film with byte-range playback
+      responses:
+        "200":
+          description: Complete MP4 stream
+          content:
+            video/mp4:
+              schema: { type: string, format: binary }
+        "206":
+          description: Requested byte range
+        "416":
+          description: Invalid byte range
+        "404":
+          description: Video not found
+        "503":
+          description: Storage unavailable
   /healthz:
     get:
       operationId: healthCheck

@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 export type Lang = 'en' | 'ar';
 
 const en = {
-  nav: { about: 'About', work: 'Our work', membership: 'Membership', resources: 'Global ICC', board: 'Board', toggle: 'العربية', menu: 'Menu', close: 'Close' },
+  nav: { about: 'About', work: 'Our work', membership: 'Membership', resources: 'Global ICC', news: 'News', board: 'Board', toggle: 'العربية', menu: 'Menu', close: 'Close' },
   hero: {
     kicker: 'International Chamber of Commerce · Palestine',
     l1: 'Palestinian enterprise.',
@@ -90,7 +90,7 @@ const en = {
 };
 
 const ar: typeof en = {
-  nav: { about: 'من نحن', work: 'مجالات عملنا', membership: 'العضوية', resources: 'غرفة التجارة الدولية', board: 'مجلس الإدارة', toggle: 'English', menu: 'القائمة', close: 'إغلاق' },
+  nav: { about: 'من نحن', work: 'مجالات عملنا', membership: 'العضوية', resources: 'غرفة التجارة الدولية', news: 'الأخبار', board: 'مجلس الإدارة', toggle: 'English', menu: 'القائمة', close: 'إغلاق' },
   hero: {
     kicker: 'غرفة التجارة الدولية · فلسطين',
     l1: 'مؤسسات فلسطينية.',

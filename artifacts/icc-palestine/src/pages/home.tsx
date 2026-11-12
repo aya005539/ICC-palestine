@@ -3,6 +3,8 @@ import { ArrowUpRight, ArrowDown, Menu, X, Languages, Ship, Scale, Landmark, Gra
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { useLang } from '@/lib/i18n';
 import BoardSection from '@/components/board-section';
+import VideoSection from '@/components/video-section';
+import NewsSection from '@/components/news-section';
 
 const base = import.meta.env.BASE_URL;
 const icons = { trade: Ship, disputes: Scale, policy: Landmark, learning: GraduationCap } as const;
@@ -50,7 +52,7 @@ export default function Home() {
   }, []);
 
   const nav = [
-    ['about', t.nav.about], ['work', t.nav.work], ['membership', t.nav.membership], ['resources', t.nav.resources], ['board', t.nav.board],
+    ['about', t.nav.about], ['work', t.nav.work], ['membership', t.nav.membership], ['resources', t.nav.resources], ['news', t.nav.news], ['board', t.nav.board],
   ] as const;
   const active = theme !== null ? t.work.items[theme] : null;
   const ActiveIcon = active ? icons[active.k as keyof typeof icons] : null;
@@ -123,15 +125,6 @@ export default function Home() {
           <ArrowDown className="h-4 w-4 animate-bounce motion-reduce:animate-none" />{t.hero.scroll}
         </a>
       </section>
-
-      {/* MARQUEE */}
-      <div className="bg-primary text-white py-5 overflow-hidden" dir="ltr" aria-hidden>
-        <div className="marquee flex w-max gap-12 whitespace-nowrap font-display text-2xl md:text-3xl font-semibold">
-          {[...t.marquee, ...t.marquee, ...t.marquee, ...t.marquee].map((w, i) => (
-            <span key={i} className="flex items-center gap-12">{w}<span className="inline-block h-3 w-3 rounded-full border-2 border-white" /></span>
-          ))}
-        </div>
-      </div>
 
       {/* ABOUT */}
       <section id="about" className="mx-auto max-w-7xl px-5 md:px-8 py-24 md:py-36">
@@ -281,7 +274,11 @@ export default function Home() {
         </div>
       </section>
 
+      {/* NEWS */}
+      <NewsSection />
+
       {/* BOARD */}
+      <VideoSection />
       <BoardSection />
 
       {/* FOOTER */}

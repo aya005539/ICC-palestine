@@ -6,8 +6,8 @@ The user wants ICC Palestine in Arabic and English, “super creative” and “
 
 **Why:** Explicit user direction.
 
-The user will add the board of directors later; do not invent board members.
+The user supplied the board roster in a spreadsheet and requested the best headshots for each member. Do not invent board members or substitute unrelated portraits.
 
-**Why:** The user explicitly deferred providing this content.
+**Why:** Explicit user direction; publicly sourced images can return unrelated namesakes.
 
-**How to apply:** Keep both languages and Arabic RTL support across new content. Wait for real board names, biographies and photos before populating leadership.
+**How to apply:** Keep both languages and Arabic RTL support across new content. Use the supplied roster as the content authority and request clarification when a portrait cannot be matched by its source.

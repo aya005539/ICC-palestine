@@ -1,1 +1,1 @@
-- [ICC Palestine direction](icc-palestine.md) — User wants a creative modern bilingual ICC-branded website; board details will come later.
+- [ICC Palestine direction](icc-palestine.md) — Creative modern bilingual ICC branding; use supplied board roster and reliably matched headshots.

@@ -74,9 +74,11 @@ const en = {
   },
   board: {
     tag: '05 — Board of directors',
-    title: 'To be announced.',
-    body: 'The ICC Palestine board of directors will be presented here once officially confirmed. We will not show names until then.',
-    seat: 'Seat to be announced',
+    title: 'The people steering ICC Palestine.',
+    body: 'Leaders from Palestinian chambers, federations, industry, finance, law and enterprise. Roles shown refer to each member’s own organisation.',
+    count: 'Board members',
+    member: 'Board member',
+    pending: 'Photo forthcoming',
   },
   footer: {
     line: 'Palestinian ambition, in the language of global commerce.',
@@ -159,9 +161,11 @@ const ar: typeof en = {
   },
   board: {
     tag: '٠٥ — مجلس الإدارة',
-    title: 'سيُعلن قريباً.',
-    body: 'سيُعرض مجلس إدارة غرفة التجارة الدولية – فلسطين هنا فور اعتماده رسمياً. لن نعرض أي أسماء قبل ذلك.',
-    seat: 'مقعد سيُعلن لاحقاً',
+    title: 'القيادات التي توجّه الغرفة.',
+    body: 'قيادات من الغرف التجارية والاتحادات والصناعة والقطاع المالي والقانون وريادة الأعمال الفلسطينية. تشير المناصب المذكورة إلى مؤسسة كل عضو.',
+    count: 'عضواً في مجلس الإدارة',
+    member: 'عضو مجلس الإدارة',
+    pending: 'الصورة قريباً',
   },
   footer: {
     line: 'طموح فلسطيني، بلغة التجارة العالمية.',

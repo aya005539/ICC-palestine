@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowUpRight, ArrowDown, Menu, X, Languages, Ship, Scale, Landmark, GraduationCap } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { useLang } from '@/lib/i18n';
+import BoardSection from '@/components/board-section';
 
 const base = import.meta.env.BASE_URL;
 const icons = { trade: Ship, disputes: Scale, policy: Landmark, learning: GraduationCap } as const;
@@ -281,23 +282,7 @@ export default function Home() {
       </section>
 
       {/* BOARD */}
-      <section id="board" className="bg-muted">
-        <div className="mx-auto max-w-7xl px-5 md:px-8 py-24 md:py-32 grid md:grid-cols-12 gap-10 items-center">
-          <div className="md:col-span-5 reveal">
-            <Tag>{t.board.tag}</Tag>
-            <h2 className="font-display mt-5 text-5xl md:text-7xl font-extrabold text-primary" data-testid="text-board-status">{t.board.title}</h2>
-            <p className="mt-6 text-lg text-muted-foreground">{t.board.body}</p>
-          </div>
-          <div className="md:col-span-6 md:col-start-7 grid grid-cols-3 gap-3">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="reveal aspect-[3/4] border-2 border-dashed border-foreground/20 flex flex-col items-center justify-center p-3 text-center" style={{ transitionDelay: `${i * 0.06}s` }}>
-                <div className="h-12 w-12 rounded-full border-2 border-dashed border-primary/50" />
-                <span className="mt-3 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{t.board.seat}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <BoardSection />
 
       {/* FOOTER */}
       <footer className="bg-[#0b0e14] text-[#f6f4ef]">

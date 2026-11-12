@@ -68,7 +68,7 @@ export default function Home() {
           <a href="#top" data-testid="link-logo" className="flex items-center">
             <img src={`${base}logo-dark.jpg`} alt="ICC Palestine" className="h-10 md:h-12 w-auto" />
           </a>
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden xl:flex items-center gap-6">
             {nav.map(([id, label]) => (
               <a key={id} href={navHref(id)} data-testid={`link-nav-${id}`} className="group relative text-sm text-white/75 hover:text-white transition-colors">
                 {label}
@@ -77,11 +77,21 @@ export default function Home() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
+            <a href="https://www.facebook.com/ICCPalestine" target="_blank" rel="noopener noreferrer"
+              aria-label={lang === 'ar' ? 'تابعونا على فيسبوك — نافذة جديدة' : 'Follow us on Facebook — opens in a new tab'}
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white hover:bg-white hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              <Facebook className="h-5 w-5" aria-hidden />
+            </a>
+            <a href="https://www.instagram.com/iccpalestine/" target="_blank" rel="noopener noreferrer"
+              aria-label={lang === 'ar' ? 'تابعونا على إنستغرام — نافذة جديدة' : 'Follow us on Instagram — opens in a new tab'}
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white hover:bg-white hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              <Instagram className="h-5 w-5" aria-hidden />
+            </a>
             <button onClick={toggle} data-testid="button-lang" lang={lang === 'en' ? 'ar' : 'en'}
               className="flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm text-white hover:bg-white hover:text-[#0b0e14] transition-colors">
               <Languages className="h-4 w-4" />{t.nav.toggle}
             </button>
-            <button onClick={() => setOpen(true)} aria-label={t.nav.menu} data-testid="button-menu" className="lg:hidden p-2 text-white">
+            <button onClick={() => setOpen(true)} aria-label={t.nav.menu} data-testid="button-menu" className="xl:hidden p-2 text-white">
               <Menu className="h-6 w-6" />
             </button>
           </div>
@@ -89,7 +99,7 @@ export default function Home() {
       </header>
 
       {open && (
-        <div className="fixed inset-0 z-[70] bg-[#0b0e14] text-white flex flex-col p-6 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-[70] bg-[#0b0e14] text-white flex flex-col overflow-y-auto p-6 animate-in fade-in duration-200">
           <div className="flex justify-between items-center">
             <img src={`${base}logo-dark.jpg`} alt="ICC Palestine" className="h-10" />
             <button onClick={() => setOpen(false)} aria-label={t.nav.close} data-testid="button-menu-close" className="p-2"><X className="h-7 w-7" /></button>
@@ -102,7 +112,13 @@ export default function Home() {
               </a>
             ))}
           </nav>
-          <Arcs className="mt-auto h-40 w-40 self-end opacity-60" />
+          <div className="mt-8 border-t border-white/20 pt-6">
+            <p className="font-display text-2xl font-bold">{lang === 'ar' ? 'تابعونا' : 'Follow us'}</p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <a href="https://www.facebook.com/ICCPalestine" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-primary px-5 py-3"><Facebook className="h-5 w-5" />{lang === 'ar' ? 'فيسبوك' : 'Facebook'}</a>
+              <a href="https://www.instagram.com/iccpalestine/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-primary px-5 py-3"><Instagram className="h-5 w-5" />{lang === 'ar' ? 'إنستغرام' : 'Instagram'}</a>
+            </div>
+          </div>
         </div>
       )}
 
@@ -268,15 +284,18 @@ export default function Home() {
       <footer className="bg-[#0b0e14] text-[#f6f4ef]">
         <div className="mx-auto max-w-7xl px-5 md:px-8 py-20">
           <p className="font-display text-4xl md:text-7xl font-extrabold leading-[1] max-w-4xl">{t.footer.line}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <span className="text-sm text-white/60">{lang === 'ar' ? 'تابعونا' : 'Follow us'}</span>
+          <div className="mt-10 flex flex-wrap items-center gap-4 border-s-4 border-primary bg-white/5 p-6 md:p-8">
+            <div className="w-full mb-2">
+              <h2 className="font-display text-3xl md:text-4xl font-bold">{lang === 'ar' ? 'تابعونا وابقوا على تواصل' : 'Follow us. Stay connected.'}</h2>
+              <p className="mt-3 text-white/75">{lang === 'ar' ? 'أخبار غرفة التجارة الدولية – فلسطين وفعالياتها وآخر مستجداتها.' : 'News, events and the latest from ICC Palestine.'}</p>
+            </div>
             {[
               { name: lang === 'ar' ? 'فيسبوك' : 'Facebook', url: 'https://www.facebook.com/ICCPalestine', Icon: Facebook, id: 'facebook' },
               { name: lang === 'ar' ? 'إنستغرام' : 'Instagram', url: 'https://www.instagram.com/iccpalestine/', Icon: Instagram, id: 'instagram' },
             ].map(({ name, url, Icon, id }) => (
               <a key={id} href={url} target="_blank" rel="noopener noreferrer" data-testid={`link-social-${id}`}
-                className="inline-flex items-center gap-2 border border-white/25 px-4 py-3 text-sm transition-colors hover:border-primary hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-                <Icon className="h-5 w-5" aria-hidden="true" />
+                className="inline-flex w-full sm:w-auto items-center gap-3 bg-primary px-6 py-4 text-lg font-semibold transition-colors hover:bg-white hover:text-[#0b0e14] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                <Icon className="h-6 w-6" aria-hidden="true" />
                 {name}
                 <span className="sr-only">{lang === 'ar' ? ' — يفتح في نافذة جديدة' : ' — opens in a new tab'}</span>
                 <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />

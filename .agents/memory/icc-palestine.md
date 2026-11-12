@@ -12,9 +12,9 @@ The user supplied the board roster in a spreadsheet and requested the best heads
 
 **How to apply:** Keep both languages and Arabic RTL support across new content. Use the supplied roster as the content authority and request clarification when a portrait cannot be matched by its source.
 
-Abdo and Shireen should appear first, in that order, in the board's first row. Abdelghani must come immediately after Shireen; other members follow alphabetically.
+Board order must begin Abdo, Shireen, Abdelghani, then the remaining members alphabetically. Fill rows continuously without forced gaps after Shireen.
 
-**Why:** The user explicitly requested this exception to alphabetical ordering.
+**Why:** The user requested this ordering, then clarified that the board should not leave empty space beside the first two members.
 
 **How to apply:** Preserve this precedence in both languages; on narrow screens retain the same reading order.
 

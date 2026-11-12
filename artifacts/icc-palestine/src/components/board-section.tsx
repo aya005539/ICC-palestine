@@ -57,7 +57,7 @@ export default function BoardSection() {
         </div>
         <ol className="mt-12 grid grid-cols-1 min-[440px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-12">
           {members.map((m, i) => (
-            <li key={m.id} className={`reveal group ${i === 2 ? 'col-start-1' : ''}`} style={{ transitionDelay: `${(i % 4) * 0.07}s` }} data-testid={`card-board-${m.id}`}>
+            <li key={m.id} className="reveal group" style={{ transitionDelay: `${(i % 4) * 0.07}s` }} data-testid={`card-board-${m.id}`}>
               <Portrait m={m} lang={lang} pending={b.pending} />
               <div className="mt-4 flex items-baseline gap-3">
                 <span className="font-mono text-xs text-primary" dir="ltr">{String(i + 1).padStart(2, '0')}</span>

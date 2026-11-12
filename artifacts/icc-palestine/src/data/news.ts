@@ -35,7 +35,7 @@ export const events: NewsEvent[] = [
       en: 'The establishment of ICC Palestine was announced at an event in Ramallah under the patronage and in the presence of Prime Minister Mohammad Mustafa. Organised by the Federation of Palestinian Chambers with UNDP and the Swiss Agency for Development and Cooperation, it focused on connecting Palestinian business to global trade, investment, standards and dispute resolution, and concluded with networking.',
       ar: 'أُعلن عن تأسيس غرفة التجارة الدولية – فلسطين في فعالية برام الله برعاية وحضور رئيس الوزراء محمد مصطفى. نظّمها اتحاد الغرف التجارية الفلسطينية بالتعاون مع برنامج الأمم المتحدة الإنمائي والوكالة السويسرية للتنمية والتعاون، وركّزت على ربط القطاع الخاص الفلسطيني بالتجارة والاستثمار والمعايير وتسوية النزاعات عالمياً، واختُتمت بلقاءات تشبيك.',
     },
-    image: 'video-poster.jpg',
+    image: 'api/media/launch/72.webp',
     coverage: [
       ...additionalCoverage,
       {

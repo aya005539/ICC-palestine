@@ -5,3 +5,4 @@
 .local
 /generated-artifacts/
 /attached_assets/*.mp4
+/attached_assets/*.zip

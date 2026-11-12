@@ -46,6 +46,83 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
+export const getGetLaunchPhotoUrl = (filename: '71.webp' | '72.webp' | '73.webp' | '74.webp' | '75.webp',) => {
+
+
+
+
+  return `/api/media/launch/${filename}`
+}
+
+/**
+ * @summary Public curated launch photograph
+ */
+export const getLaunchPhoto = async (filename: '71.webp' | '72.webp' | '73.webp' | '74.webp' | '75.webp', options?: Parameters<typeof customFetch>[1]): Promise<Blob> => {
+
+  return customFetch<Blob>(getGetLaunchPhotoUrl(filename),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLaunchPhotoQueryKey = (filename: '71.webp' | '72.webp' | '73.webp' | '74.webp' | '75.webp',) => {
+    return [
+    `/api/media/launch/${filename}`
+    ] as const;
+    }
+
+
+export const getGetLaunchPhotoQueryOptions = <TData = Awaited<ReturnType<typeof getLaunchPhoto>>, TError = ErrorType<void>>(filename: '71.webp' | '72.webp' | '73.webp' | '74.webp' | '75.webp', options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLaunchPhoto>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLaunchPhotoQueryKey(filename);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLaunchPhoto>>> = ({ signal }) => getLaunchPhoto(filename, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: filename !== null && filename !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLaunchPhoto>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetLaunchPhotoQueryResult = NonNullable<Awaited<ReturnType<typeof getLaunchPhoto>>>
+export type GetLaunchPhotoQueryError = ErrorType<void>
+
+
+/**
+ * @summary Public curated launch photograph
+ */
+
+export function useGetLaunchPhoto<TData = Awaited<ReturnType<typeof getLaunchPhoto>>, TError = ErrorType<void>>(
+ filename: '71.webp' | '72.webp' | '73.webp' | '74.webp' | '75.webp', options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLaunchPhoto>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetLaunchPhotoQueryOptions(filename,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
 export const getGetIccFilmUrl = () => {
 
 

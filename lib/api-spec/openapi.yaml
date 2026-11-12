@@ -11,6 +11,27 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /media/launch/{filename}:
+    get:
+      operationId: getLaunchPhoto
+      summary: Public curated launch photograph
+      parameters:
+        - in: path
+          name: filename
+          required: true
+          schema:
+            type: string
+            enum: [71.webp, 72.webp, 73.webp, 74.webp, 75.webp]
+      responses:
+        "200":
+          description: Optimized launch photograph
+          content:
+            image/webp:
+              schema: { type: string, format: binary }
+        "404":
+          description: Photograph not found
+        "503":
+          description: Storage unavailable
   /media/icc-palestine.mp4:
     get:
       operationId: getIccFilm

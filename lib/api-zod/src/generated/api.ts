@@ -9,6 +9,16 @@ import * as zod from 'zod';
 
 
 /**
+ * @summary Public curated launch photograph
+ */
+export const GetLaunchPhotoParams = zod.object({
+  "filename": zod.enum(['71.webp', '72.webp', '73.webp', '74.webp', '75.webp'])
+})
+
+export const GetLaunchPhotoResponse = zod.unknown()
+
+
+/**
  * @summary Public ICC Palestine film with byte-range playback
  */
 export const GetIccFilmResponse = zod.unknown()

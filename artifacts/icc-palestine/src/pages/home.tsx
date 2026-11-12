@@ -5,6 +5,7 @@ import { useLang } from '@/lib/i18n';
 import BoardSection from '@/components/board-section';
 import VideoSection from '@/components/video-section';
 import NewsSection from '@/components/news-section';
+import LaunchGallery from '@/components/launch-gallery';
 
 const base = import.meta.env.BASE_URL;
 const icons = { trade: Ship, disputes: Scale, policy: Landmark, learning: GraduationCap } as const;
@@ -276,6 +277,7 @@ export default function Home() {
 
       {/* NEWS */}
       <NewsSection />
+      <LaunchGallery />
 
       {/* BOARD */}
       <VideoSection />

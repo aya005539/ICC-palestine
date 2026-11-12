@@ -9,6 +9,20 @@ import * as zod from 'zod';
 
 
 /**
+ * @summary Public launch recording with byte-range playback
+ */
+export const GetLaunchVideoParams = zod.object({
+  "filename": zod.enum(['1.mp4', '2.mp4', '3.mp4'])
+})
+
+export const GetLaunchVideoHeader = zod.object({
+  "Range": zod.string().optional()
+})
+
+export const GetLaunchVideoResponse = zod.unknown()
+
+
+/**
  * @summary Public curated launch photograph
  */
 export const GetLaunchPhotoParams = zod.object({

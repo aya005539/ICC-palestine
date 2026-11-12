@@ -11,6 +11,34 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /media/launch-videos/{filename}:
+    get:
+      operationId: getLaunchVideo
+      summary: Public launch recording with byte-range playback
+      parameters:
+        - in: path
+          name: filename
+          required: true
+          schema:
+            type: string
+            enum: [1.mp4, 2.mp4, 3.mp4]
+        - in: header
+          name: Range
+          schema: { type: string }
+      responses:
+        "200":
+          description: Complete video
+          content:
+            video/mp4:
+              schema: { type: string, format: binary }
+        "206":
+          description: Requested video byte range
+        "416":
+          description: Invalid byte range
+        "404":
+          description: Recording not found
+        "503":
+          description: Storage unavailable
   /media/launch/{filename}:
     get:
       operationId: getLaunchPhoto

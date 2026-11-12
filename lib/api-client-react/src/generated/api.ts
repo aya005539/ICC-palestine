@@ -46,6 +46,83 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
+export const getGetLaunchVideoUrl = (filename: '1.mp4' | '2.mp4' | '3.mp4',) => {
+
+
+
+
+  return `/api/media/launch-videos/${filename}`
+}
+
+/**
+ * @summary Public launch recording with byte-range playback
+ */
+export const getLaunchVideo = async (filename: '1.mp4' | '2.mp4' | '3.mp4', options?: Parameters<typeof customFetch>[1]): Promise<Blob | void> => {
+
+  return customFetch<Blob | void>(getGetLaunchVideoUrl(filename),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLaunchVideoQueryKey = (filename: '1.mp4' | '2.mp4' | '3.mp4',) => {
+    return [
+    `/api/media/launch-videos/${filename}`
+    ] as const;
+    }
+
+
+export const getGetLaunchVideoQueryOptions = <TData = Awaited<ReturnType<typeof getLaunchVideo>>, TError = ErrorType<void>>(filename: '1.mp4' | '2.mp4' | '3.mp4', options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLaunchVideo>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLaunchVideoQueryKey(filename);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLaunchVideo>>> = ({ signal }) => getLaunchVideo(filename, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: filename !== null && filename !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLaunchVideo>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetLaunchVideoQueryResult = NonNullable<Awaited<ReturnType<typeof getLaunchVideo>>>
+export type GetLaunchVideoQueryError = ErrorType<void>
+
+
+/**
+ * @summary Public launch recording with byte-range playback
+ */
+
+export function useGetLaunchVideo<TData = Awaited<ReturnType<typeof getLaunchVideo>>, TError = ErrorType<void>>(
+ filename: '1.mp4' | '2.mp4' | '3.mp4', options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLaunchVideo>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetLaunchVideoQueryOptions(filename,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
 export const getGetLaunchPhotoUrl = (filename: '71.webp' | '72.webp' | '73.webp' | '74.webp' | '75.webp',) => {
 
 

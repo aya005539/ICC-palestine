@@ -2,9 +2,13 @@ import { Router } from "express";
 import { ObjectStorageService } from "../lib/objectStorage";
 
 const router = Router();
-router.get("/media/icc-palestine.mp4", async (req, res) => {
+router.get(["/media/icc-palestine.mp4", "/media/launch-videos/:filename"], async (req, res) => {
+  const filename = req.params.filename;
+  if (filename && (typeof filename !== "string" || !["1.mp4", "2.mp4", "3.mp4"].includes(filename))) {
+    res.sendStatus(404); return;
+  }
   try {
-    const file = await new ObjectStorageService().searchPublicObject("icc-palestine.mp4");
+    const file = await new ObjectStorageService().searchPublicObject(filename ? `launch-videos/${filename}` : "icc-palestine.mp4");
     if (!file) { res.status(404).end(); return; }
     const [meta] = await file.getMetadata();
     const size = Number(meta.size);

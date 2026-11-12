@@ -1,3 +1,5 @@
+import { additionalCoverage } from './additional-coverage';
+
 export type Bi = { en: string; ar: string };
 
 export type Article = {
@@ -35,6 +37,7 @@ export const events: NewsEvent[] = [
     },
     image: 'video-poster.jpg',
     coverage: [
+      ...additionalCoverage,
       {
         id: 'sada-1', publisher: { en: 'SadaNews', ar: 'صدى نيوز' }, date: '2026-08-12', originalLang: 'en',
         title: {

@@ -8,14 +8,14 @@ const copy = {
   en: {
     tag: 'News & events', title: 'On the record.', event: 'Event',
     coverage: 'Independent media coverage — not official ICC releases',
-    coverageNote: 'Links to reporting by independent outlets. Summaries are ours; read the full article at the source.',
+    coverageNote: 'A curated archive of third-party media coverage, not an exhaustive record. Some reports carry shared launch statements. Summaries are ours; full articles remain at the source.',
     lang: { en: 'English', ar: 'Arabic' }, orig: 'Original language', trans: 'Original title', read: 'Read article',
     newTab: '(opens in new tab)', count: 'articles',
   },
   ar: {
     tag: 'الأخبار والفعاليات', title: 'موثّق.', event: 'فعالية',
     coverage: 'تغطية إعلامية مستقلة — وليست بيانات رسمية لغرفة التجارة الدولية',
-    coverageNote: 'روابط لتقارير منشورة في وسائل إعلام مستقلة. الملخصات من إعدادنا؛ اقرأ المقال كاملاً لدى المصدر.',
+    coverageNote: 'أرشيف مختار للتغطية الإعلامية من جهات خارجية، وليس حصراً شاملاً. تنشر بعض التقارير بيانات مشتركة عن الإطلاق. الملخصات من إعدادنا؛ والمقالات الكاملة لدى المصادر.',
     lang: { en: 'الإنجليزية', ar: 'العربية' }, orig: 'لغة المقال الأصلية', trans: 'العنوان الأصلي', read: 'اقرأ المقال',
     newTab: '(يفتح في نافذة جديدة)', count: 'مقالات',
   },
@@ -60,11 +60,11 @@ export default function NewsSection() {
           </div>
 
           <ol className="divide-y divide-border">
-            {ev.coverage.map((a, i) => {
+            {[...ev.coverage].sort((a, b) => b.date.localeCompare(a.date)).map((a, i) => {
               const translated = a.originalLang !== lang;
               return (
                 <li key={a.id} className="reveal grid md:grid-cols-[4rem_1fr_auto] gap-4 md:gap-8 py-8" data-testid={`article-${a.id}`}>
-                  <span className="font-mono text-sm text-primary">0{i + 1}</span>
+                  <span className="font-mono text-sm text-primary">{String(i + 1).padStart(2, '0')}</span>
                   <div>
                     <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
                       <span className="text-foreground font-semibold">{a.publisher[lang]}</span>
